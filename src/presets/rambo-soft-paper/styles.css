@@ -947,6 +947,47 @@ body:where([data-rambo-appearance="rambo-soft-paper"]) {
     border-bottom-color: rgba(95, 86, 124, 0.10) !important;
   }
 
+  &.is-phone {
+    .workspace-drawer {
+      --mobile-sidebar-background: var(--rsp-side-paper);
+      --interactive-normal: var(--rsp-paper-soft);
+      --text-normal: var(--rsp-text);
+      --text-muted: var(--rsp-text-muted);
+    }
+
+    .menu {
+      --menu-background: var(--rsp-paper);
+      --background-primary: var(--rsp-paper-soft);
+      --interactive-normal: var(--rsp-paper-soft);
+      --interactive-hover: var(--rsp-paper-muted);
+      --menu-divider-color: rgba(95, 86, 124, 0.16);
+      --text-normal: var(--rsp-text);
+      --text-muted: var(--rsp-text-muted);
+      color: var(--text-normal);
+    }
+
+    /* Use the header space for the file name on phones. The file menu retains Copy path. */
+    .workspace-split.mod-root .view-header-title-parent {
+      display: none;
+    }
+
+    .workspace-split.mod-root .view-header-title {
+      flex: 0 1 auto;
+      min-width: 0;
+    }
+  }
+
+  &.is-phone.is-floating-nav .workspace-drawer .workspace-leaf-content[data-type="file-explorer"] {
+    &::after,
+    .nav-buttons-container::after {
+      content: none;
+    }
+
+    .nav-buttons-container {
+      background-color: var(--mobile-sidebar-background);
+    }
+  }
+
   @media (max-width: 640px) {
     &.is-mobile {
       --rsp-note-frame-width: 100%;

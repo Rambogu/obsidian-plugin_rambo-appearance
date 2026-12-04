@@ -1,5 +1,11 @@
 # Release notes
 
+## 0.2.1
+
+- Matches the phone sidebar background to the file list and removes the haze over the file toolbar.
+- Uses the Soft Paper palette in the phone sidebar picker and action menus.
+- Gives the file name the available room in the phone header. The file menu still offers Copy path.
+
 ## 0.2.0
 
 - Packages the plugin for Obsidian's community installer on desktop and mobile.
