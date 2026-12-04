@@ -1,0 +1,16 @@
+/node_modules/
+/dist/
+/.test-vault/
+/update/
+/.agents/
+/.codex/
+/.obsidian/
+/fonts/*.ttf
+/fonts/notosanssc-OFL.txt
+.DS_Store
+.env
+.env.*
+.npmrc
+*.pem
+*.key
+*.p12

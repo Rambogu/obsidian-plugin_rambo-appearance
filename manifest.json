@@ -1,0 +1,9 @@
+{
+  "id": "rambo-appearance",
+  "name": "Rambo Appearance",
+  "version": "0.2.0",
+  "minAppVersion": "1.12.7",
+  "description": "Switch between your current theme and a warm paper preset with custom typography.",
+  "author": "Rambogu",
+  "isDesktopOnly": false
+}
