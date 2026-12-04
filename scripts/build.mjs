@@ -27,6 +27,7 @@ const [stylesheet, license] = await Promise.all([
   readFile("src/presets/rambo-soft-paper/styles.css", "utf8"),
   readFile("LICENSE", "utf8"),
 ]);
+const licenseNotice = `/*!\n${license.trimEnd()}\n*/`;
 const [script, styles] = await Promise.all([
   build({
     entryPoints: ["src/main.ts"],
@@ -36,7 +37,7 @@ const [script, styles] = await Promise.all([
     format: "cjs",
     platform: "browser",
     target: "safari15",
-    banner: { js: `/*!\n${license.trimEnd()}\n*/` },
+    banner: { js: licenseNotice },
   }),
   transform(stylesheet, {
     loader: "css",
@@ -48,7 +49,7 @@ const [script, styles] = await Promise.all([
 await mkdir(pluginDirectory, { recursive: true });
 await Promise.all([
   writeFile(join(pluginDirectory, "main.js"), script.outputFiles[0].contents),
-  writeFile(join(pluginDirectory, "styles.css"), [...fontStyles, styles.code].join("\n\n")),
+  writeFile(join(pluginDirectory, "styles.css"), [licenseNotice, ...fontStyles, styles.code].join("\n\n")),
 ]);
 await copyFile("manifest.json", join(pluginDirectory, "manifest.json"));
 console.log(`Built ${manifest.name} ${manifest.version} in ${pluginDirectory}`);

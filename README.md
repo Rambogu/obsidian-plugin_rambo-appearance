@@ -16,7 +16,9 @@ The first time you enable the plugin, it applies **Rambo Soft Paper**. Open **Se
 
 Nunito Sans and Fraunces are included in `styles.css` as compressed WOFF2 fonts, with regular and italic styles. Chinese characters and punctuation outside the bundled fonts use system fallbacks such as PingFang SC on Apple devices. The plugin makes no network requests and saves only the preset choice in the vault's plugin settings.
 
-Both fonts are distributed under the SIL Open Font License 1.1. The full notices are included in the [Nunito Sans license](fonts/nunitosans-OFL.txt), [Fraunces license](fonts/fraunces-OFL.txt), and distributed stylesheet. The fonts are by the [Nunito Sans Project Authors](https://github.com/google/fonts/tree/main/ofl/nunitosans) and the [Fraunces Project Authors](https://github.com/google/fonts/tree/main/ofl/fraunces). The plugin code has its own [LICENSE](LICENSE).
+Both fonts are distributed under the SIL Open Font License 1.1. The full notices are included in the [Nunito Sans license](fonts/nunitosans-OFL.txt), [Fraunces license](fonts/fraunces-OFL.txt), and distributed stylesheet. The fonts are by the [Nunito Sans Project Authors](https://github.com/google/fonts/tree/main/ofl/nunitosans) and the [Fraunces Project Authors](https://github.com/google/fonts/tree/main/ofl/fraunces).
+
+Rambo Appearance is written by Rambo-Gu and released under the [MIT License](LICENSE).
 
 ## Build
 

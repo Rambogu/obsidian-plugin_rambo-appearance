@@ -2,6 +2,7 @@
   "name": "rambo-appearance",
   "version": "0.2.0",
   "private": true,
+  "license": "MIT",
   "scripts": {
     "build": "tsc --noEmit && node scripts/build.mjs",
     "test": "npm run build && node --test tests/*.test.cjs",
