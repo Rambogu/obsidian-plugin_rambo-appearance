@@ -96,18 +96,59 @@ test("retains a saved follow-theme choice and safely falls back for an unavailab
   assert.equal(activePreset(unknown.main), "rambo-soft-paper");
 });
 
-test("loads in the mobile workspace and embeds the fonts in the standard release stylesheet", async () => {
-  const { plugin, main, reopened, events } = makePlugin({ preset: "rambo-soft-paper" }, false);
+test("switches glass through settings in every desktop window and restores the saved choice", async () => {
+  const { plugin, main, reopened, events, saved, options, dropdown } = makePlugin({ preset: "rambo-soft-paper" });
   await plugin.onload();
-  assert.equal(activePreset(main), "rambo-soft-paper");
+  plugin.tab.display();
+  assert.equal(options.get("liquid-glass-clear"), "液态玻璃 · 清透");
+  assert.equal(options.get("liquid-glass-tinted"), "液态玻璃 · 雾色");
+
+  const clearing = dropdown.change("liquid-glass-clear");
+  const popout = makeDocument();
+  events.get("window-open")(null, { document: popout });
+  assert.ok([main, reopened, popout].every((doc) => activePreset(doc) === "liquid-glass-clear"));
+  const tinting = dropdown.change("liquid-glass-tinted");
+  assert.ok([main, reopened, popout].every((doc) => activePreset(doc) === "liquid-glass-tinted"));
+  await Promise.all([clearing, tinting]);
+  assert.deepEqual(saved, ["liquid-glass-clear", "liquid-glass-tinted"]);
+  events.get("window-close")(null, { document: popout });
+  assert.equal(activePreset(popout), undefined);
+  plugin.onunload();
+  assert.ok([main, reopened].every((doc) => activePreset(doc) === undefined));
+
+  const nextLaunch = makePlugin({ preset: saved.at(-1) });
+  await nextLaunch.plugin.onload();
+  nextLaunch.plugin.tab.display();
+  assert.equal(nextLaunch.dropdown.value, "liquid-glass-tinted");
+  assert.equal(activePreset(nextLaunch.main), "liquid-glass-tinted");
+  await nextLaunch.dropdown.change("follow-theme");
+  assert.equal(activePreset(nextLaunch.main), undefined);
+  assert.equal(activePreset(nextLaunch.reopened), undefined);
+});
+
+test("restores clear glass on mobile, switches to tinted and releases the phone document", async () => {
+  const { plugin, main, reopened, events, saved, dropdown } = makePlugin({ preset: "liquid-glass-clear" }, false);
+  await plugin.onload();
+  plugin.tab.display();
+  assert.equal(dropdown.value, "liquid-glass-clear");
+  assert.equal(activePreset(main), "liquid-glass-clear");
   assert.equal(activePreset(reopened), undefined);
   assert.equal(events.size, 0);
+  await dropdown.change("liquid-glass-tinted");
+  assert.equal(activePreset(main), "liquid-glass-tinted");
+  assert.deepEqual(saved, ["liquid-glass-tinted"]);
   plugin.onunload();
   assert.equal(activePreset(main), undefined);
+});
 
+test("ships the glass materials and offline Soft Paper fonts in the community release", () => {
   const assets = fs.readdirSync(release).sort();
   assert.deepEqual(assets, ["main.js", "manifest.json", "styles.css"]);
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(release, "manifest.json"), "utf8")), manifest);
   const styles = fs.readFileSync(path.join(release, "styles.css"), "utf8");
+  assert.match(styles, /\[data-rambo-appearance="?liquid-glass-clear"?\]/);
+  assert.match(styles, /\[data-rambo-appearance="?liquid-glass-tinted"?\]/);
+  assert.match(styles, /\bbackdrop-filter\s*:/);
   assert.match(styles, /body:where\(\[data-rambo-appearance="?rambo-soft-paper"?\]\)/);
   assert.match(styles, /#1a7da4/);
   const sources = [...styles.matchAll(/url\("data:font\/woff2;base64,([A-Za-z0-9+/=]+)"\)/g)];

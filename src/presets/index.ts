@@ -1,6 +1,7 @@
+import { liquidGlassClear, liquidGlassTinted } from "./liquid-glass";
 import { ramboSoftPaper } from "./rambo-soft-paper";
 
-export const presets = [ramboSoftPaper] as const;
+export const presets = [ramboSoftPaper, liquidGlassClear, liquidGlassTinted] as const;
 export const followTheme = "follow-theme";
 export const defaultPreset = ramboSoftPaper.id;
 

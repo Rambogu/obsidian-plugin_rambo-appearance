@@ -1,0 +1,266 @@
+/* The workspace supplies color behind the glass. The note keeps the user's
+   reading colors, font size, and layout in both Reading view and Live Preview. */
+body:is([data-rambo-appearance="liquid-glass-clear"], [data-rambo-appearance="liquid-glass-tinted"]) {
+  --lg-base: #e5eaf1;
+  --lg-sky: #c4d7eb;
+  --lg-horizon: #dad1e4;
+  --lg-surface: rgba(251, 252, 255, 0.56);
+  --lg-overlay: rgba(251, 252, 255, 0.78);
+  --lg-fill: var(--lg-surface);
+  --lg-overlay-fill: var(--lg-overlay);
+  --lg-solid: #eef1f6;
+  --lg-ink: #202634;
+  --lg-muted: #454e5e;
+  --lg-light-edge: rgba(255, 255, 255, 0.92);
+  --lg-dark-edge: rgba(48, 63, 86, 0.19);
+  --lg-glint: rgba(255, 255, 255, 0.36);
+  --lg-shade: rgba(30, 41, 65, 0.12);
+  --lg-selection: rgba(255, 255, 255, 0.71);
+  --lg-hover: rgba(98, 113, 143, 0.13);
+  --lg-blur: 18px;
+  --lg-optics: saturate(1.35) blur(var(--lg-blur));
+  --lg-sheen: linear-gradient(155deg, var(--lg-glint), transparent 37%, transparent 78%, var(--lg-glint));
+  --lg-contour: inset 0 1px 0 var(--lg-light-edge), inset 0 -1px 0 var(--lg-dark-edge),
+    inset 1px 0 0 var(--lg-glint), inset -1px 0 0 var(--lg-glint);
+  --lg-elevation: var(--lg-contour), 0 0 0 0.5px var(--lg-dark-edge), 0 3px 10px var(--lg-shade);
+
+  &[data-rambo-appearance="liquid-glass-tinted"] {
+    --lg-base: #bacbd9;
+    --lg-sky: #83b1c0;
+    --lg-horizon: #a89fbc;
+    --lg-surface: rgba(193, 214, 225, 0.86);
+    --lg-overlay: rgba(193, 214, 225, 0.90);
+    --lg-solid: #cddde5;
+    --lg-ink: #172b38;
+    --lg-muted: #354c5a;
+    --lg-selection: rgba(245, 252, 255, 0.77);
+    --lg-blur: 26px;
+  }
+
+  &.theme-dark {
+    --lg-base: #262c38;
+    --lg-sky: #3a4e69;
+    --lg-horizon: #514358;
+    --lg-surface: rgba(43, 48, 59, 0.73);
+    --lg-overlay: rgba(43, 48, 59, 0.90);
+    --lg-solid: #303541;
+    --lg-ink: #f2f4f8;
+    --lg-muted: #c6cedc;
+    --lg-light-edge: rgba(239, 246, 255, 0.32);
+    --lg-dark-edge: rgba(0, 0, 0, 0.49);
+    --lg-glint: rgba(226, 237, 255, 0.09);
+    --lg-shade: rgba(0, 0, 0, 0.28);
+    --lg-selection: rgba(187, 202, 229, 0.22);
+    --lg-hover: rgba(198, 212, 235, 0.13);
+  }
+
+  &.theme-dark[data-rambo-appearance="liquid-glass-tinted"] {
+    --lg-base: #253a45;
+    --lg-sky: #35616d;
+    --lg-horizon: #504661;
+    --lg-surface: rgba(43, 68, 80, 0.89);
+    --lg-overlay: rgba(43, 68, 80, 0.94);
+    --lg-solid: #2c434f;
+    --lg-muted: #c6d7df;
+    --lg-selection: rgba(178, 221, 232, 0.23);
+  }
+
+  /* Use the platform's unmodified hit areas, safe areas, and keyboard offsets.
+     Each of these elements owns one glass surface. */
+  &:not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-right-split),
+  &:not(.is-mobile) .mod-root .workspace-tab-header-container,
+  &:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] .view-actions,
+  &:not(.is-mobile) .status-bar,
+  &.is-mobile .workspace-drawer,
+  &.is-mobile .mobile-navbar,
+  &.is-mobile .mobile-toolbar,
+  &.is-phone:not(.is-floating-nav) .mod-root .view-header,
+  &.is-phone.is-floating-nav .mod-root .view-header .mod-raised,
+  .menu {
+    --text-normal: var(--lg-ink);
+    --text-muted: var(--lg-muted);
+    --icon-color: var(--lg-muted);
+    --icon-color-hover: var(--lg-ink);
+    --icon-color-active: var(--lg-ink);
+    --background-modifier-hover: var(--lg-hover);
+    background: var(--lg-sheen), var(--lg-fill);
+    -webkit-backdrop-filter: var(--lg-optics);
+    backdrop-filter: var(--lg-optics);
+    box-shadow: var(--lg-elevation);
+    color: var(--lg-ink);
+  }
+
+  .menu {
+    --menu-border-color: var(--lg-dark-edge);
+    --interactive-normal: var(--lg-selection);
+    --interactive-hover: var(--lg-hover);
+  }
+
+  /* These surfaces can float over a photo or text of any color. */
+  .menu,
+  &.is-mobile :is(.workspace-drawer, .mobile-navbar, .mobile-toolbar),
+  &.is-phone.is-floating-nav .mod-root .view-header .mod-raised {
+    background-color: var(--lg-overlay-fill);
+  }
+
+  /* A reflection follows interaction on the control under the pointer.
+     The surrounding toolbar and the notes do not animate with it. */
+  @media (hover: hover) and (pointer: fine) {
+    &:not(.is-mobile) :is(.view-actions, .workspace-ribbon) .clickable-icon:hover {
+      background: radial-gradient(ellipse at 28% 0%, var(--lg-glint), transparent 72%), var(--lg-hover);
+      box-shadow: var(--lg-contour);
+    }
+  }
+
+  :is(.view-actions .clickable-icon, .mobile-navbar-action, .nav-action-button):active {
+    background-color: var(--lg-hover);
+    box-shadow: inset 0 1px 3px var(--lg-shade);
+  }
+
+  &:not(.is-mobile) {
+    --titlebar-background: transparent;
+    --titlebar-background-focused: transparent;
+    --ribbon-background: transparent;
+    --sidebar-tab-container-background: transparent;
+    --tab-container-background: transparent;
+
+    .workspace {
+      background: radial-gradient(ellipse at 0% 0%, var(--lg-sky), transparent 64%),
+        radial-gradient(ellipse at 100% 100%, var(--lg-horizon), transparent 68%), var(--lg-base);
+    }
+
+    /* Keep an explicitly translucent Mac window connected to its own backdrop. */
+    &.is-translucent:not(.is-fullscreen) .workspace {
+      background: transparent;
+    }
+
+    /* Obsidian forces a transparent background on native translucent windows. */
+    &.is-translucent:not(.is-fullscreen) :is(.workspace-split.mod-left-split, .workspace-split.mod-right-split, .mod-root .workspace-tab-header-container) {
+      background-color: var(--lg-fill) !important;
+    }
+
+    .workspace-split.mod-root {
+      background-color: transparent;
+    }
+
+    .workspace-split:is(.mod-left-split, .mod-right-split) {
+      --nav-item-color: var(--lg-muted);
+      --nav-item-color-active: var(--lg-ink);
+      --nav-item-background-active: var(--lg-selection);
+      --nav-item-background-hover: var(--lg-hover);
+      --nav-item-radius: 9px;
+      box-shadow: var(--lg-contour);
+    }
+
+    .workspace-split:is(.mod-left-split, .mod-right-split) :is(.workspace-tab-header-container, .workspace-sidedock-vault-profile) {
+      background-color: transparent;
+      border-color: var(--lg-dark-edge);
+    }
+
+    .workspace-split:is(.mod-left-split, .mod-right-split) .workspace-tabs .workspace-leaf {
+      background-color: transparent;
+    }
+
+    .workspace-ribbon {
+      --icon-color: var(--lg-muted);
+      background: var(--lg-sheen), linear-gradient(var(--lg-fill), var(--lg-fill));
+      border-color: var(--lg-dark-edge);
+    }
+
+    .mod-root .workspace-tab-header-container {
+      box-shadow: var(--lg-contour);
+    }
+
+    .workspace-tab-header-container {
+      --tab-outline-color: transparent;
+    }
+
+    .workspace-tab-header-container .workspace-tab-header {
+      --tab-background-active: transparent;
+      --tab-text-color: var(--lg-muted);
+      --tab-text-color-active: var(--lg-ink);
+      --tab-text-color-focused-active: var(--lg-ink);
+      --tab-inner-background-hover: var(--lg-hover);
+      --tab-inner-background-active: var(--lg-selection);
+      --tab-radius: 99px;
+      --tab-curve: 0px;
+    }
+
+    .workspace-tab-header-container .workspace-tab-header.is-active .workspace-tab-header-inner {
+      border-radius: 99px;
+      box-shadow: var(--lg-contour), 0 1px 3px var(--lg-shade);
+    }
+
+    .mod-root .workspace-leaf-content[data-type="markdown"] .view-actions {
+      align-self: center;
+      border-radius: 99px;
+      padding-inline: 3px;
+    }
+
+    .view-actions .clickable-icon {
+      border-radius: 99px;
+    }
+
+    .status-bar {
+      border-color: var(--lg-dark-edge);
+      color: var(--lg-muted);
+    }
+  }
+
+  &.is-mobile {
+    /* Limit the sampled area while scrolling on a phone. */
+    --lg-blur: 14px;
+
+    .workspace-drawer {
+      --mobile-sidebar-background: transparent;
+      --nav-item-color: var(--lg-muted);
+      --nav-item-color-active: var(--lg-ink);
+      --nav-item-background-active: var(--lg-selection);
+      --nav-item-background-hover: var(--lg-hover);
+      --interactive-normal: var(--lg-solid);
+    }
+
+    .workspace-drawer-tab-options-list {
+      background-color: var(--lg-solid);
+    }
+  }
+
+  &.is-phone {
+    .mod-root .view-header-title-parent {
+      display: none;
+    }
+
+    .mod-root .view-header-title {
+      flex: 0 1 auto;
+      min-width: 0;
+    }
+
+    &.is-floating-nav .workspace-drawer .workspace-leaf-content[data-type="file-explorer"]::after,
+    &.is-floating-nav .workspace-drawer .nav-buttons-container::after {
+      content: none;
+    }
+  }
+
+  /* Updating the tokens also updates glass already open in pop-out windows. */
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+    & {
+      --lg-optics: none;
+      --lg-sheen: linear-gradient(transparent, transparent);
+      --lg-fill: var(--lg-solid);
+      --lg-overlay-fill: var(--lg-solid);
+      --lg-elevation: inset 0 0 0 1px currentColor;
+      --lg-contour: inset 0 0 0 1px var(--lg-muted);
+    }
+
+    &.is-phone.is-floating-nav :is(.view-header .mod-raised, .mobile-navbar.mod-raised)::after {
+      display: none;
+    }
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    & {
+      --lg-fill: var(--lg-solid);
+      --lg-overlay-fill: var(--lg-solid);
+    }
+  }
+}

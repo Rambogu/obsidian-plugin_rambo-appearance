@@ -23,8 +23,9 @@ const fontStyles = await Promise.all(fontFamilies.map(async ({ name, file, licen
   return [`/*!\n${notice.trimEnd()}\n*/`, ...faces].join("\n\n");
 }));
 
-const [stylesheet, license] = await Promise.all([
+const [softPaper, liquidGlass, license] = await Promise.all([
   readFile("src/presets/rambo-soft-paper/styles.css", "utf8"),
+  readFile("src/presets/liquid-glass/styles.css", "utf8"),
   readFile("LICENSE", "utf8"),
 ]);
 const licenseNotice = `/*!\n${license.trimEnd()}\n*/`;
@@ -39,7 +40,7 @@ const [script, styles] = await Promise.all([
     target: "safari15",
     banner: { js: licenseNotice },
   }),
-  transform(stylesheet, {
+  transform([softPaper, liquidGlass].join("\n"), {
     loader: "css",
     target: "safari15",
     supported: { nesting: false },

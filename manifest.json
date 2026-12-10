@@ -1,9 +1,9 @@
 {
   "id": "rambo-appearance",
   "name": "Rambo Appearance",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "minAppVersion": "1.12.7",
-  "description": "Switch between your current theme and a warm paper preset with custom typography.",
+  "description": "Choose warm paper typography or two Liquid Glass styles for sidebars and navigation.",
   "author": "Rambo-Gu",
   "isDesktopOnly": false
 }
